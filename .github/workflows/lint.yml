@@ -22,4 +22,4 @@ jobs:
         with:
           add-job-summary: "never"
       - name: "Lint"
-        run: "./gradlew lint"
+        run: "./gradlew lint --refresh-dependencies"

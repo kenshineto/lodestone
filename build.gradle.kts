@@ -21,7 +21,7 @@ repositories {
 
 lodestone {
     kotlin(embeddedKotlinVersion)
-    detekt()
+    detekt("res/detekt.yml")
     spotless()
     publish {
         artifact = "lodestone-gradle-plugin"

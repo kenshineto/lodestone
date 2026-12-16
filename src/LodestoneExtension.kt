@@ -116,9 +116,9 @@ abstract class LodestoneExtension @Inject constructor(private val project: Proje
     }
 
     /** Include detekt linting into the gradle project */
-    fun detekt() {
+    fun detekt(configFilePath: String? = null) {
         if (!hasKotlin) error("detekt cannot be used without kotlin applied")
-        project.configureDetekt()
+        project.configureDetekt(configFilePath)
     }
 
     /** Include kover code coverage into the gradle project */

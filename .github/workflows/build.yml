@@ -22,4 +22,4 @@ jobs:
         with:
           add-job-summary: "never"
       - name: "Build"
-        run: "./gradlew build"
+        run: "./gradlew build --refresh-dependencies"

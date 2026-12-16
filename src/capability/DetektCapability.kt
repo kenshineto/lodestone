@@ -13,10 +13,13 @@ private fun getResource(path: String): InputStream {
         ?: throw IllegalArgumentException("Resource not found: $path")
 }
 
-internal fun Project.configureDetekt() {
+internal fun Project.configureDetekt(configFilePath: String?) {
     pluginManager.apply("dev.detekt")
 
-    val configFile = rootProject.layout.buildDirectory.file("lodestone/detekt.yml").get().asFile
+    val configFile =
+        (configFilePath?.let(layout.projectDirectory::file) ?: layout.buildDirectory.file("lodestone/detekt.yml").get())
+            .asFile
+
     if (!configFile.exists()) {
         configFile.parentFile.mkdirs()
         getResource("detekt.yml").use { input ->

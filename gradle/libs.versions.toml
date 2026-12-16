@@ -1,9 +1,9 @@
 [versions]
-detekt = "2.0.0-alpha.6"
+detekt = "2.0.0-alpha.8"
 kover = "0.9.11"
 lodestone = "0.3-SNAPSHOT"
 shadow = "9.6.1"
-spotless = "8.10.4"
+spotless = "8.12.0"
 vanniktech-publish = "0.37.0"
 
 [libraries]
