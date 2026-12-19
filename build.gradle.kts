@@ -8,7 +8,7 @@ plugins {
 
 group = "cat.freya.lodestone"
 
-version = "0.3-SNAPSHOT"
+version = "0.4-SNAPSHOT"
 
 description = "Gradle plugin for KenshinEto's projects"
 

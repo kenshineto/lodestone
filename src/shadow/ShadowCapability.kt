@@ -37,11 +37,7 @@ internal fun Project.configureShadow(args: ShadowArguments, kotlinVersions: Kotl
         archiveVersion.set(jarVersion)
         archiveClassifier.set(jarPlatform)
         destinationDirectory.set(project.layout.buildDirectory.dir("libs"))
-        if (args.includeProjectName) {
-            archiveFileName.set("$jarName-$jarVersion+$jarPlatform.jar")
-        } else {
-            archiveFileName.set("$jarName-$jarVersion.jar")
-        }
+        archiveFileName.set("$jarName-$jarVersion${args.extraVersion}.jar")
 
         // we need to process resources before
         // putting them in the jar
