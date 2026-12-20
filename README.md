@@ -35,9 +35,14 @@ lodestone {
     // store information used for processing resources
     // and generating BuildInfo.kt
     buildInfo {
-        put("id", rootProject.name)
-        put("version", rootProject.version)
-        put("name", "Example Project")
+        name() // rootProject.name
+        description() // rootProject.description
+        version() // rootProject.version
+        jvmVersion()
+        gitRevision() // git rev-parse --short HEAD
+        gitCommitNumber() // git rev-list --count HEAD
+        buildDate()
+
         put("author", "KenshinEto")
     }
 
@@ -56,7 +61,14 @@ lodestone {
     // configure shadow jar
     shadow(applyShadow) {
         // do we want to shade kotlin stdlib into our project?
-        includeProjectName = true
+        includeProjectName = false
+
+        // do we want to include the git commit number in the .jar
+        // artifact if its a snapshot version?
+        includeGitCommitForSnapshots = false
+
+        // extra content appended before jar
+        extraVersion = ""
 
         // relocate dependencies to "${rootProject.group}.deps"
         relocations.add("com.example")

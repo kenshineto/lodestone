@@ -1,6 +1,7 @@
 package cat.freya.lodestone
 
-import cat.freya.lodestone.capability.configureBuildInfo
+import cat.freya.lodestone.buildinfo.BuildInfoArguments
+import cat.freya.lodestone.buildinfo.configureBuildInfo
 import cat.freya.lodestone.capability.configureDetekt
 import cat.freya.lodestone.capability.configureJava
 import cat.freya.lodestone.capability.configureKover
@@ -66,10 +67,10 @@ abstract class LodestoneExtension @Inject constructor(private val project: Proje
     }
 
     /** Set build info information */
-    fun buildInfo(fn: MutableMap<String, Any>.() -> Unit) {
-        val map = mutableMapOf<String, Any>()
-        fn(map)
-        buildInfoValues.convention(map)
+    fun buildInfo(fn: BuildInfoArguments.() -> Unit) {
+        val args = BuildInfoArguments(project, jvmVersion)
+        fn(args)
+        buildInfoValues.convention(args.values)
     }
 
     /** Generate a BuildInfo.kt in the root projects group */

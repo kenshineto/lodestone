@@ -1,5 +1,7 @@
 package cat.freya.lodestone.shadow
 
+import cat.freya.lodestone.gitCommitNumber
+import cat.freya.lodestone.isSnapshot
 import cat.freya.lodestone.kotlin.KotlinVersions
 import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 import org.gradle.api.Project
@@ -37,7 +39,20 @@ internal fun Project.configureShadow(args: ShadowArguments, kotlinVersions: Kotl
         archiveVersion.set(jarVersion)
         archiveClassifier.set(jarPlatform)
         destinationDirectory.set(project.layout.buildDirectory.dir("libs"))
-        archiveFileName.set("$jarName-$jarVersion${args.extraVersion}.jar")
+        archiveFileName.set(
+            buildString {
+                append("${jarName}-${jarVersion}")
+                if (args.includeGitCommitForSnapshots && isSnapshot()) {
+                    append("+")
+                    append(gitCommitNumber())
+                }
+                if (args.includeProjectName) {
+                    append("+${jarPlatform}")
+                }
+                append(args.extraVersion)
+                append(".jar")
+            },
+        )
 
         // we need to process resources before
         // putting them in the jar

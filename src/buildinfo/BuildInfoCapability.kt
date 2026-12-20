@@ -1,4 +1,4 @@
-package cat.freya.lodestone.capability
+package cat.freya.lodestone.buildinfo
 
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
