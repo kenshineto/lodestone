@@ -67,4 +67,11 @@ internal fun Project.configureMavenPublish(args: PublishArguments) {
             useGpgCmd()
         }
     }
+
+    // register "publish" task for rootProject
+    if (project != rootProject) {
+        rootProject.tasks.maybeCreate("publish").apply {
+            project.tasks.findByName("publish")?.let { dependsOn(it) }
+        }
+    }
 }
